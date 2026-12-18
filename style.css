@@ -1,10 +1,32 @@
 
 :root {
-    --bg-blue: #1f242d;       /* Dark Blue Background */
-    --second-bg: #323946;     /* Lighter Blue for sections */
-    --mustard: #ffb400;       /* Vibrant Mustard Yellow */
-    --text-white: #ffffff;
-    --text-gray: #d1d1d1;
+    color-scheme: dark;
+    --page-bg: #1b1f26;
+    --bg-blue: #20252d;
+    --second-bg: #292f38;
+    --mustard: #f2bd4b;
+    --text-white: #f4f2ed;
+    --text-gray: #b7bac0;
+    --border-color: rgba(255, 255, 255, 0.09);
+    --nav-bg: rgba(27, 31, 38, 0.82);
+    --nav-text: rgba(244, 242, 237, 0.76);
+    --nav-hover: rgba(255, 255, 255, 0.07);
+    --card-shadow: rgba(0, 0, 0, 0.28);
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+    --page-bg: #f4f1e9;
+    --bg-blue: #ede9df;
+    --second-bg: #ffffff;
+    --mustard: #bd8100;
+    --text-white: #282b30;
+    --text-gray: #666a70;
+    --border-color: rgba(39, 43, 48, 0.12);
+    --nav-bg: rgba(255, 255, 255, 0.86);
+    --nav-text: rgba(40, 43, 48, 0.76);
+    --nav-hover: rgba(40, 43, 48, 0.07);
+    --card-shadow: rgba(42, 37, 27, 0.12);
 }
 
 * {
@@ -22,9 +44,10 @@
 body {
     margin: 0;
     padding: 0;
-    background-color: #050505; /* Consistent dark base */
-    color: #fff;
+    background-color: var(--page-bg);
+    color: var(--text-white);
     overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* The glow that follows your mouse */
@@ -104,16 +127,16 @@ section {
 }
 
 .nav-container {
-    background: rgba(20, 20, 20, 0.6); /* Semi-transparent dark */
+    background: var(--nav-bg);
     backdrop-filter: blur(12px); /* The "Glass" effect */
     -webkit-backdrop-filter: blur(12px);
     padding: 6px 12px;
     border-radius: 40px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--border-color);
     display: flex;
     align-items: center;
     gap: 15px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 10px 30px var(--card-shadow);
 }
 
 .nav-container ul {
@@ -132,7 +155,7 @@ section {
 
 .nav-container ul li a {
     text-decoration: none;
-    color: rgba(255, 255, 255, 0.7);
+    color: var(--nav-text);
     font-size: 0.85rem;
     font-weight: 500;
     padding: 10px 20px;
@@ -143,7 +166,11 @@ section {
 
 /* Active State Background */
 .nav-container ul li a.active {
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--nav-hover);
+    color: var(--text-white);
+}
+
+:root[data-theme="light"] .card-name {
     color: #fff;
 }
 
@@ -156,15 +183,15 @@ section {
     transform: translateX(-50%);
     width: 25px;
     height: 3px;
-    background: #fff;
+    background: var(--mustard);
     border-radius: 10px;
-    box-shadow: 0 0 15px rgba(255, 255, 255, 0.8); /* Glow effect */
+    box-shadow: 0 0 15px rgba(242, 189, 75, 0.5);
 }
 
 /* Hover States */
 .nav-container ul li a:hover {
-    color: #fff;
-    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-white);
+    background: var(--nav-hover);
 }
 
 /* Logo sizing fix to match links */
@@ -186,6 +213,33 @@ section {
     display: none;
 }
 
+.theme-toggle {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    background: var(--nav-hover);
+    color: var(--mustard);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.theme-toggle:hover {
+    transform: rotate(12deg) scale(1.08);
+    background: rgba(242, 189, 75, 0.14);
+    box-shadow: 0 0 16px rgba(242, 189, 75, 0.2);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--mustard);
+    outline-offset: 3px;
+}
+
 .navbar {
     position: fixed;
     top: 20px;
@@ -196,12 +250,12 @@ section {
 }
 
 .nav-container {
-    background: rgba(20, 20, 20, 0.6); 
+    background: var(--nav-bg);
     backdrop-filter: blur(12px); /* Requires a dark background behind it to 'see' the glass */
     -webkit-backdrop-filter: blur(12px);
     padding: 6px 12px;
     border-radius: 40px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--border-color);
     display: flex;
     align-items: center;
 }
@@ -219,8 +273,8 @@ section {
     transform: translateX(-50%);
     width: 20px;
     height: 2px;
-    background: #fff;
-    box-shadow: 0 0 10px #fff, 0 0 20px #fff; /* This creates the light effect */
+    background: var(--mustard);
+    box-shadow: 0 0 10px var(--mustard), 0 0 20px rgba(242, 189, 75, 0.45);
     border-radius: 10px;
     z-index: 10001;
 }
@@ -232,8 +286,8 @@ section {
     transform: translateX(-50%);
     width: 20px;
     height: 2px;
-    background: #fff;
-    box-shadow: 0 0 10px #fff, 0 0 20px #fff;
+    background: var(--mustard);
+    box-shadow: 0 0 10px var(--mustard), 0 0 20px rgba(242, 189, 75, 0.45);
     border-radius: 10px;
     opacity: 0; /* Hidden by default */
     transition: opacity 0.3s ease, width 0.3s ease; /* Smooth fade in/out */
@@ -352,7 +406,7 @@ section {
 /* THE HERO CONTAINER */
 .hero {
     position: relative;
-    background-color: #050505; /* Darker base for better glow contrast */
+    background-color: var(--page-bg);
     overflow: hidden; /* Keeps the glow from leaking out */
     min-height: 100vh;
     display: flex;
@@ -465,12 +519,20 @@ section {
     color: var(--bg-blue);
     letter-spacing: 0.1rem;
     font-weight: 600;
-    transition: 0.5s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
     text-align: center;
     min-width: 180px;
 }
 
-.cta-btn:hover { box-shadow: none; }
+.cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 1.5rem rgba(242, 189, 75, 0.42);
+}
+
+.cta-btn:focus-visible {
+    outline: 2px solid var(--mustard);
+    outline-offset: 4px;
+}
 
 /* --- ANIMATION CORE --- */
 
@@ -789,19 +851,21 @@ section {
 }
 
 .visual-project-card {
+    position: relative;
     background: var(--second-bg);
     border-radius: 15px;
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    transition: all 0.4s ease;
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     display: flex;
     flex-direction: column;
+    cursor: pointer;
 }
 
 .visual-project-card:hover {
-    transform: translateY(-10px);
-    border-color: var(--mustard);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transform: translateY(-7px);
+    border-color: rgba(242, 189, 75, 0.72);
+    box-shadow: 0 12px 30px var(--card-shadow), 0 0 24px rgba(242, 189, 75, 0.13);
 }
 
 /* Image styling */
@@ -809,7 +873,7 @@ section {
     width: 100%;
     aspect-ratio: 16 / 9; /* Keeps all project images the same size */
     overflow: hidden;
-    background: #000; /* Fallback color */
+    background: var(--bg-blue);
 }
 
 .project-img-container img {
@@ -1079,7 +1143,7 @@ footer { padding: 2rem 10%; background: var(--bg-blue); text-align: center; bord
     top: 0;
     width: 100%; 
     height: 100%;
-    background-color: rgba(31, 36, 45, 0.9); /* var(--bg-blue) with opacity */
+    background-color: rgba(27, 31, 38, 0.92);
     backdrop-filter: blur(5px);
     align-items: center;
     justify-content: center;
@@ -1092,7 +1156,7 @@ footer { padding: 2rem 10%; background: var(--bg-blue); text-align: center; bord
 }
 
 .mustard-modal-content {
-    background-color: #323946; /* var(--second-bg) */
+    background-color: var(--second-bg);
     width: 90%;
     max-width: 900px;
     border-radius: 15px;
@@ -1138,7 +1202,7 @@ footer { padding: 2rem 10%; background: var(--bg-blue); text-align: center; bord
 
 .close-modal:hover { 
     background: var(--mustard); 
-    color: #1f242d; /* var(--bg-blue) */
+    color: var(--bg-blue);
     box-shadow: 0 0 1rem var(--mustard);
 }
 
@@ -1155,7 +1219,7 @@ footer { padding: 2rem 10%; background: var(--bg-blue); text-align: center; bord
 /* --- SLIDESHOW STYLES --- */
 .slideshow-container {
     width: 100%;
-    background: #1f242d; /* var(--bg-blue) */
+    background: var(--bg-blue);
     border-radius: 10px;
     overflow: hidden;
     aspect-ratio: 16/10;
@@ -1184,7 +1248,7 @@ footer { padding: 2rem 10%; background: var(--bg-blue); text-align: center; bord
     transition: 0.6s ease;
     border-radius: 0 3px 3px 0;
     user-select: none;
-    background-color: rgba(31, 36, 45, 0.5);
+    background-color: color-mix(in srgb, var(--bg-blue) 70%, transparent);
 }
 
 .next { right: 0; border-radius: 3px 0 0 3px; }
@@ -1192,7 +1256,7 @@ footer { padding: 2rem 10%; background: var(--bg-blue); text-align: center; bord
 
 .prev:hover, .next:hover {
     background-color: var(--mustard);
-    color: #1f242d;
+    color: var(--bg-blue);
 }
 
 /* The dots/bullets/indicators */
@@ -1268,7 +1332,7 @@ footer { padding: 2rem 10%; background: var(--bg-blue); text-align: center; bord
 
 .modal-cta {
     background: var(--mustard);
-    color: #1f242d;
+    color: var(--bg-blue);
 }
 
 .modal-source {
@@ -1313,6 +1377,12 @@ footer { padding: 2rem 10%; background: var(--bg-blue); text-align: center; bord
         padding: 5px 8px;
     }
 
+    .theme-toggle {
+        width: 38px;
+        height: 38px;
+        margin-left: auto;
+    }
+
     .logo-text {
         flex: 0 0 auto;
         margin: 0 2px;
@@ -1332,12 +1402,12 @@ footer { padding: 2rem 10%; background: var(--bg-blue); text-align: center; bord
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 4px;
         padding: 8px;
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        border: 1px solid var(--border-color);
         border-radius: 18px;
-        background: rgba(20, 20, 20, 0.94);
+        background: var(--nav-bg);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        box-shadow: 0 10px 30px var(--card-shadow);
     }
 
     .nav-container.is-open ul {
@@ -1366,10 +1436,10 @@ footer { padding: 2rem 10%; background: var(--bg-blue); text-align: center; bord
         justify-content: center;
         width: 40px;
         height: 40px;
-        border: 1px solid rgba(255, 255, 255, 0.12);
+        border: 1px solid var(--border-color);
         border-radius: 50%;
-        background: rgba(255, 255, 255, 0.06);
-        color: #fff;
+        background: var(--nav-hover);
+        color: var(--text-white);
         font-size: 1.1rem;
         cursor: pointer;
     }
@@ -1585,6 +1655,98 @@ footer { padding: 2rem 10%; background: var(--bg-blue); text-align: center; bord
 
     .modal-action-buttons {
         flex-wrap: wrap;
+    }
+}
+
+.cursor-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    width: min(560px, 85vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate3d(calc(var(--cursor-x, -1000px) - 50%), calc(var(--cursor-y, -1000px) - 50%), 0);
+    background: radial-gradient(circle, rgba(242, 189, 75, 0.095) 0%, rgba(242, 189, 75, 0.035) 32%, transparent 70%);
+    transition: opacity 0.25s ease;
+}
+
+.cursor-glow.is-visible {
+    opacity: 1;
+}
+
+:root[data-theme="light"] .cursor-glow {
+    background: radial-gradient(circle, rgba(189, 129, 0, 0.11) 0%, rgba(189, 129, 0, 0.04) 34%, transparent 70%);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+    z-index: 1;
+    animation: theme-circle-reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes theme-circle-reveal {
+    from {
+        clip-path: circle(0 at var(--theme-origin-x, 50%) var(--theme-origin-y, 50%));
+    }
+    to {
+        clip-path: circle(150vmax at var(--theme-origin-x, 50%) var(--theme-origin-y, 50%));
+    }
+}
+
+:root[data-theme="light"] h1,
+:root[data-theme="light"] h2,
+:root[data-theme="light"] h3,
+:root[data-theme="light"] h4,
+:root[data-theme="light"] .project-content h3,
+:root[data-theme="light"] .stack-info h3,
+:root[data-theme="light"] .certification-badge h4 {
+    color: var(--text-white);
+}
+
+:root[data-theme="light"] .nav-container ul li a.active::before,
+:root[data-theme="light"] .nav-container ul li a::before {
+    background: var(--mustard);
+    box-shadow: 0 0 10px var(--mustard), 0 0 20px rgba(189, 129, 0, 0.4);
+}
+
+:root[data-theme="light"] .nav-container ul li a.active {
+    color: var(--text-white);
+}
+
+:root[data-theme="light"] .certification-badge {
+    background: linear-gradient(145deg, #ffffff, #f8f6f0);
+}
+
+:root[data-theme="light"] .mustard-modal {
+    background-color: rgba(33, 35, 38, 0.48);
+}
+
+@media (hover: none), (pointer: coarse) {
+    .cursor-glow {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    ::view-transition-new(root) {
+        animation: none;
     }
 }
 

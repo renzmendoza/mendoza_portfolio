@@ -2,63 +2,136 @@
 const navLinks = document.querySelectorAll('nav ul li a');
 const navContainer = document.querySelector('.nav-container');
 const navMenuToggle = document.querySelector('.nav-menu-toggle');
+const themeToggle = document.querySelector('.theme-toggle');
+const cursorGlow = document.querySelector('.cursor-glow');
 
-navMenuToggle.addEventListener('click', () => {
-    const isOpen = navContainer.classList.toggle('is-open');
-    navMenuToggle.setAttribute('aria-expanded', String(isOpen));
-    navMenuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
-    navMenuToggle.innerHTML = `<i class="fa-solid ${isOpen ? 'fa-xmark' : 'fa-bars'}" aria-hidden="true"></i>`;
-});
+function updateThemeToggle(theme) {
+    if (!themeToggle) {
+        return;
+    }
 
-navLinks.forEach(link => {
-    link.addEventListener('click', (e) => {
-        e.preventDefault();
-        const targetId = link.getAttribute('href');
-        document.querySelector(targetId).scrollIntoView({ behavior: 'smooth' });
-        navContainer.classList.remove('is-open');
-        navMenuToggle.setAttribute('aria-expanded', 'false');
-        navMenuToggle.setAttribute('aria-label', 'Open navigation menu');
-        navMenuToggle.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
-        const sections = document.querySelectorAll("section");
-const navLinks = document.querySelectorAll(".nav-container ul li a");
+    const isDark = theme === 'dark';
+    themeToggle.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`);
+    themeToggle.innerHTML = `<i class="fa-solid ${isDark ? 'fa-moon' : 'fa-sun'}" aria-hidden="true"></i>`;
+}
 
-window.addEventListener("scroll", () => {
-    let current = "";
+function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    updateThemeToggle(theme);
+}
+
+if (themeToggle) {
+    updateThemeToggle(document.documentElement.dataset.theme || 'dark');
+    themeToggle.addEventListener('click', () => {
+        const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        const bounds = themeToggle.getBoundingClientRect();
+        document.documentElement.style.setProperty('--theme-origin-x', `${bounds.left + bounds.width / 2}px`);
+        document.documentElement.style.setProperty('--theme-origin-y', `${bounds.top + bounds.height / 2}px`);
+
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (document.startViewTransition && !reducedMotion) {
+            document.startViewTransition(() => applyTheme(nextTheme));
+        } else {
+            applyTheme(nextTheme);
+        }
+
+        try {
+            localStorage.setItem('portfolio-theme', nextTheme);
+        } catch (error) {
+            console.warn('Unable to save the portfolio theme preference:', error);
+        }
+    });
+}
+
+if (cursorGlow && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let pointerFrame = null;
+    window.addEventListener('pointermove', (event) => {
+        if (pointerFrame !== null) {
+            cancelAnimationFrame(pointerFrame);
+        }
+        pointerFrame = requestAnimationFrame(() => {
+            cursorGlow.style.setProperty('--cursor-x', `${event.clientX}px`);
+            cursorGlow.style.setProperty('--cursor-y', `${event.clientY}px`);
+            cursorGlow.classList.add('is-visible');
+            pointerFrame = null;
+        });
+    });
+    document.documentElement.addEventListener('pointerleave', () => {
+        cursorGlow.classList.remove('is-visible');
+    });
+}
+
+if (navMenuToggle && navContainer) {
+    navMenuToggle.addEventListener('click', () => {
+        const isOpen = navContainer.classList.toggle('is-open');
+        navMenuToggle.setAttribute('aria-expanded', String(isOpen));
+        navMenuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+        navMenuToggle.innerHTML = `<i class="fa-solid ${isOpen ? 'fa-xmark' : 'fa-bars'}" aria-hidden="true"></i>`;
+    });
+}
+
+function setActiveNavLink() {
+    const sections = document.querySelectorAll('section[id]');
+    const scrollPosition = window.pageYOffset + 180;
+    let current = '';
 
     sections.forEach((section) => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        // Checks if the scroll position is within a specific section
-        if (pageYOffset >= sectionTop - 150) {
-            current = section.getAttribute("id");
+        if (scrollPosition >= section.offsetTop) {
+            current = section.getAttribute('id');
         }
     });
 
     navLinks.forEach((link) => {
-        link.classList.remove("active");
-        if (link.getAttribute("href").includes(current)) {
-            link.classList.add("active");
+        const isActive = link.getAttribute('href') === `#${current}`;
+        link.classList.toggle('active', isActive);
+    });
+}
+
+navLinks.forEach((link) => {
+    link.addEventListener('click', (e) => {
+        const targetId = link.getAttribute('href');
+        if (!targetId || !targetId.startsWith('#')) {
+            return;
+        }
+
+        const targetSection = document.querySelector(targetId);
+        if (!targetSection) {
+            return;
+        }
+
+        e.preventDefault();
+        targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        if (navContainer) {
+            navContainer.classList.remove('is-open');
+        }
+
+        if (navMenuToggle) {
+            navMenuToggle.setAttribute('aria-expanded', 'false');
+            navMenuToggle.setAttribute('aria-label', 'Open navigation menu');
+            navMenuToggle.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
         }
     });
 });
-    });
-});
-
 
 // 2. Sticky Navbar Logic
-window.addEventListener("scroll", function() {
-    const nav = document.querySelector("nav");
-    nav.classList.toggle("sticky", window.scrollY > 20);
+window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (nav) {
+        nav.classList.toggle('sticky', window.scrollY > 20);
+    }
+
+    setActiveNavLink();
 });
 
 // 3. Scroll Reveal Animation Logic
 function reveal() {
-    var reveals = document.querySelectorAll('.reveal');
+    const reveals = document.querySelectorAll('.reveal');
 
-    for (var i = 0; i < reveals.length; i++) {
-        var windowHeight = window.innerHeight;
-        var elementTop = reveals[i].getBoundingClientRect().top;
-        var elementVisible = 150; // Triggers when 150px of the element is visible
+    for (let i = 0; i < reveals.length; i++) {
+        const windowHeight = window.innerHeight;
+        const elementTop = reveals[i].getBoundingClientRect().top;
+        const elementVisible = 150;
 
         if (elementTop < windowHeight - elementVisible) {
             reveals[i].classList.add('active');
@@ -67,17 +140,20 @@ function reveal() {
 }
 
 // Typing Effect Initialization
-var typed = new Typed('#typed-text', {
-    strings: ["", "a Developer", "a Tech Student", "a Designer", "a Problem Solver"],
-    typeSpeed: 100,
-    backSpeed: 60,
-    backDelay: 1000,
-    loop: true
-});
+if (typeof Typed !== 'undefined') {
+    new Typed('#typed-text', {
+        strings: ['', 'a Developer', 'a Tech Student', 'a Designer', 'a Problem Solver'],
+        typeSpeed: 100,
+        backSpeed: 60,
+        backDelay: 1000,
+        loop: true
+    });
+}
 
 // Run on scroll and once on page load
 window.addEventListener('scroll', reveal);
 reveal();
+setActiveNavLink();
 
 const projectData = {
     'hecaton': {
@@ -117,7 +193,7 @@ const projectData = {
         ],
         desc: "Android-based inventory tracker that uses a barcode scanner to digitize and monitor product expiration dates. All data is synced to a MySQL database to reduce food waste through real-time notifications.",
         tech: ["Android Studio", "Java", "MySQL", "Google ML Kit", "OpenFoodFacts API"],
-        liveLink: "#",
+        liveLink: "https://goodbyweb.vercel.app",
     },
     'suklian': {
         title: "Suklian",
@@ -144,6 +220,32 @@ const projectData = {
         desc: "FitPulse Studio is a responsive gym management web application designed to simplify fitness memberships and gym operations. It allows members to sign up, explore membership plans, manage their profiles, book fitness classes, track attendance, and access their digital membership ID through a QR code. Staff can manage members, organize class schedules, process check-ins, and monitor attendance reports through a dedicated dashboard. With secure authentication, online payment integration, and a clean, modern interface, FitPulse Studio delivers a convenient fitness experience on both mobile and desktop devices.",
         tech: ["React 19", "Vite", "Supabase", "PostgreSQL", "Stripe", "Google OAuth", "Bootstrap", "Vercel"],
         liveLink: "https://fitpulse-mauve.vercel.app/",
+    },
+    'syntap': {
+        title: "SynTap PH",
+        buttonText: "Visit Website",
+        images: [
+            "html/syntap 1.jpg",
+            "html/syntap 2.jpg",
+            "html/syntap 3.jpg",
+            "html/syntap 4.jpg"
+        ],
+        desc: "A modern NFC-powered digital business card platform that allows users to share their contact information, social media profiles, and payment links with a simple tap.",
+        tech: ["React", "Vite", "Supabase", "PostgreSQL", "NFC Integration"],
+        liveLink: "https://syntap-ph.vercel.app/",
+    },
+    'sphynx': {
+        title: "Sphynx Glass & Aluminum",
+        buttonText: "Visit Website",
+        images: [
+            "html/sphynx 1.jpg",
+            "html/sphynx 2.jpg",
+            "html/sphynx 3.jpg",
+            "html/sphynx 4.jpg"
+        ],
+        desc: "A modern and responsive corporate website developed for Sphynx Glass & Aluminum, showcasing its glass and aluminum products, services, and completed architectural projects. Features elegant visuals, responsive layouts, intuitive navigation, and integrated email functionality for customer inquiries.",
+        tech: ["React", "Vite", "JavaScript", "Email Integration"],
+        liveLink: "https://sphynxglass.vercel.app/",
     }
 };
 
@@ -167,6 +269,7 @@ function openProject(projectId) {
     if (data.liveLink) {
         mainButton.innerText = data.buttonText;
         mainButton.href = data.liveLink;
+        mainButton.rel = 'noopener noreferrer';
     }
     // Inject 4 Images into Slideshow slots
     document.getElementById('modal-img-1').src = data.images[0];

@@ -4,6 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Renz Mendoza | IT Portfolio</title>
+    <script>
+        (() => {
+            let theme = 'dark';
+            try {
+                const savedTheme = localStorage.getItem('portfolio-theme');
+                theme = savedTheme === 'light' || savedTheme === 'dark'
+                    ? savedTheme
+                    : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+            } catch (error) {
+                console.warn('Unable to read the saved portfolio theme:', error);
+                theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            }
+            document.documentElement.dataset.theme = theme;
+        })();
+    </script>
     <link rel="icon" type="image/png" href="rm_logo.png">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -14,6 +29,7 @@
         <div class="glow-1"></div>
         <div class="glow-2"></div>
     </div>
+    <div class="cursor-glow" aria-hidden="true"></div>
     <nav class = "navbar">
     <div class="nav-container">
     <a href="#home" class="logo-text" aria-label="Renz Mendoza home">
@@ -30,6 +46,9 @@
         <li><a href="#experience">Experience</a></li>
         <li><a href="#contact">Contact</a></li>
     </ul>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode">
+        <i class="fa-solid fa-moon" aria-hidden="true"></i>
+    </button>
     </div>
 </nav>
 
@@ -240,6 +259,28 @@
                         <span class="tag highlight">Web App | React, Vite & Supabase</span>
                         <h3>FitPulse Studio</h3>
                         <p>A responsive gym management app for memberships, class bookings, digital IDs, and attendance tracking.</p>
+                    </div>
+                </div>
+
+                <div class="visual-project-card" onclick="openProject('syntap')">
+                    <div class="project-img-container">
+                        <img src="html/syntap cover.png" alt="SynTap PH digital business card platform">
+                    </div>
+                    <div class="project-content">
+                        <span class="tag highlight">NFC | Digital Business Card | Web App</span>
+                        <h3>SynTap PH</h3>
+                        <p>A modern NFC-powered digital business card platform that allows users to share their contact information, social media profiles, and payment links with a simple tap.</p>
+                    </div>
+                </div>
+
+                <div class="visual-project-card" onclick="openProject('sphynx')">
+                    <div class="project-img-container">
+                        <img src="html/sphynx cover.png" alt="Sphynx Glass & Aluminum corporate website">
+                    </div>
+                    <div class="project-content">
+                        <span class="tag highlight">Web Development | Corporate Website</span>
+                        <h3>Sphynx Glass &amp; Aluminum</h3>
+                        <p>A modern and responsive corporate website developed for Sphynx Glass &amp; Aluminum, showcasing its glass and aluminum products, services, and completed architectural projects. Features elegant visuals, responsive layouts, intuitive navigation, and integrated email functionality for customer inquiries.</p>
                     </div>
                 </div>
             </div>
