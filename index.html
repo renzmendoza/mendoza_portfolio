@@ -157,34 +157,19 @@
         <div class="container">
             <h2>Tech Stack & Tools</h2>
             <p class="section-subtitlehighlight">Languages and Platforms I Work With</p>
-            <div class="modern-stack-grid">
-                <div class="stack-item certified">
-                    <i class="devicon-java-plain colored"></i>
-                    <div class="stack-info"><h3>Java</h3><p>IT Specialist (Certiport)</p></div>
-                </div>
-                <div class="stack-item"><i class="devicon-cplusplus-plain colored"></i><div class="stack-info"><h3>C++</h3></div></div>
-                <div class="stack-item"><i class="devicon-mysql-plain colored"></i><div class="stack-info"><h3>MySQL</h3></div></div>
-                <div class="stack-item"><i class="devicon-html5-plain colored"></i><div class="stack-info"><h3>HTML5</h3></div></div>
-                <div class="stack-item"><i class="devicon-css3-plain colored"></i><div class="stack-info"><h3>CSS3</h3></div></div>
-                <div class="stack-item"><i class="devicon-javascript-plain colored"></i><div class="stack-info"><h3>JavaScript</h3></div></div>
-                <div class="stack-item"><i class="devicon-react-original colored"></i><div class="stack-info"><h3>React.js</h3></div></div>
-                <div class="stack-item"><i class="devicon-php-plain colored"></i><div class="stack-info"><h3>PHP</h3></div></div>
-                <div class="stack-item platform">
-                    <img src="https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/android-studio-icon.png" alt="Android Studio">
-                    <div class="stack-info"><h3>Android Studio</h3></div>
-                </div>
-                <div class="stack-item platform">
-                    <img src="https://play-lh.googleusercontent.com/Hj20ybwfUn0f1MR-xRr1FJ-ysVdgxFU31GGicLr8DdFXoG5eCB88MeMJr990sRNIdA" alt="GDevelop">
-                    <div class="stack-info"><h3>GDevelop</h3></div>
-                </div>
-                <div class="stack-item platform">
-                    <i class="fa-brands fa-figma" aria-hidden="true"></i>
-                    <div class="stack-info"><h3>Figma</h3></div>
-                </div>
-                <div class="stack-item platform">
-                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Adobe_Photoshop_CC_icon.svg" alt="Adobe Photoshop">
-                    <div class="stack-info"><h3>Adobe Photoshop</h3></div>
-                </div>
+            <div class="technology-panels">
+                <section class="technology-panel" aria-labelledby="frontend-tools-heading">
+                    <h3 id="frontend-tools-heading">Frontend &amp; Programming</h3>
+                    <div class="technology-badges" id="frontend-tools"></div>
+                </section>
+                <section class="technology-panel" aria-labelledby="backend-tools-heading">
+                    <h3 id="backend-tools-heading">Backend &amp; Database</h3>
+                    <div class="technology-badges" id="backend-tools"></div>
+                </section>
+                <section class="technology-panel technology-panel-wide" aria-labelledby="platform-tools-heading">
+                    <h3 id="platform-tools-heading">Tools &amp; Platforms</h3>
+                    <div class="technology-badges" id="platform-tools"></div>
+                </section>
             </div>
             <div class="certifications">
                 <h3>Certifications</h3>
@@ -207,6 +192,7 @@
         <div class="container">
             <h2>My Projects</h2>
             <div class="visual-project-grid">
+
                 <div class="visual-project-card" onclick="openProject('hecaton')">
                     <div class="project-img-container">
                         <img src="html/hecathon_preview.jpg" alt="Hecaton Hustle Harmony Gameplay">
@@ -229,13 +215,35 @@
                     </div>
                 </div>
 
+                <div class="visual-project-card" onclick="openProject('syntap')">
+                    <div class="project-img-container">
+                        <img src="html/syntap cover.png" alt="SynTap PH digital business card platform">
+                    </div>
+                    <div class="project-content">
+                        <span class="tag highlight">NFC | Digital Business Card | Web App</span>
+                        <h3>SynTap PH</h3>
+                        <p>A modern NFC-powered digital business card platform that allows users to share their contact information, social media profiles, and payment links with a simple tap.</p>
+                    </div>
+                </div>
+
+                <div class="visual-project-card" onclick="openProject('sphynx')">
+                    <div class="project-img-container">
+                        <img src="html/sphynx cover.png" alt="Sphynx Glass & Aluminum corporate website">
+                    </div>
+                    <div class="project-content">
+                        <span class="tag highlight">Web Development | Corporate Website</span>
+                        <h3>Sphynx Glass &amp; Aluminum</h3>
+                        <p>A modern and responsive corporate website developed for Sphynx Glass &amp; Aluminum, showcasing its glass and aluminum products, services, and completed architectural projects. Features elegant visuals, responsive layouts, intuitive navigation, and integrated email functionality for customer inquiries.</p>
+                    </div>
+                </div>
+
                 <div class="visual-project-card" onclick="openProject('goodby')">
                     <div class="project-img-container">
                         <img src="html/goodby_preview.png" alt="GoodBy App Interface">
                     </div>
                     <div class="project-content">
                         <span class="tag highlight">Mobile Dev | Android Studio & MySQL</span>
-                        <h3>GoodBy</h3>
+                        <h3>GoodBy – Expiration Date &amp; Inventory Tracker</h3>
                         <p>Android-based inventory tracker with barcode scanning and MySQL integration.</p>
                     </div>
                 </div>
@@ -262,27 +270,6 @@
                     </div>
                 </div>
 
-                <div class="visual-project-card" onclick="openProject('syntap')">
-                    <div class="project-img-container">
-                        <img src="html/syntap cover.png" alt="SynTap PH digital business card platform">
-                    </div>
-                    <div class="project-content">
-                        <span class="tag highlight">NFC | Digital Business Card | Web App</span>
-                        <h3>SynTap PH</h3>
-                        <p>A modern NFC-powered digital business card platform that allows users to share their contact information, social media profiles, and payment links with a simple tap.</p>
-                    </div>
-                </div>
-
-                <div class="visual-project-card" onclick="openProject('sphynx')">
-                    <div class="project-img-container">
-                        <img src="html/sphynx cover.png" alt="Sphynx Glass & Aluminum corporate website">
-                    </div>
-                    <div class="project-content">
-                        <span class="tag highlight">Web Development | Corporate Website</span>
-                        <h3>Sphynx Glass &amp; Aluminum</h3>
-                        <p>A modern and responsive corporate website developed for Sphynx Glass &amp; Aluminum, showcasing its glass and aluminum products, services, and completed architectural projects. Features elegant visuals, responsive layouts, intuitive navigation, and integrated email functionality for customer inquiries.</p>
-                    </div>
-                </div>
             </div>
         </div>
     </section>

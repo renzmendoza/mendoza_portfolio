@@ -155,6 +155,69 @@ window.addEventListener('scroll', reveal);
 reveal();
 setActiveNavLink();
 
+const technologyCategories = {
+    'frontend-tools': [
+        { name: 'Java', icon: 'devicon-java-plain colored' },
+        { name: 'JavaScript', icon: 'devicon-javascript-plain colored' },
+        { name: 'Dart', icon: 'devicon-dart-plain colored' },
+        { name: 'HTML5', icon: 'devicon-html5-plain colored' },
+        { name: 'CSS3', icon: 'devicon-css3-plain colored' },
+        { name: 'React.js', icon: 'devicon-react-original colored' },
+        { name: 'Flutter', icon: 'devicon-flutter-plain colored' },
+        { name: 'Vite', icon: 'devicon-vitejs-plain colored' },
+        { name: 'Bootstrap', icon: 'devicon-bootstrap-plain colored' },
+        { name: 'Tailwind CSS', icon: 'devicon-tailwindcss-original colored' }
+    ],
+    'backend-tools': [
+        { name: 'PHP', icon: 'devicon-php-plain colored' },
+        { name: 'Laravel', icon: 'devicon-laravel-original colored' },
+        { name: 'MySQL', icon: 'devicon-mysql-plain colored' },
+        { name: 'PostgreSQL', icon: 'devicon-postgresql-plain colored' },
+        { name: 'Supabase', icon: 'devicon-supabase-plain colored' },
+        { name: 'Firebase', icon: 'devicon-firebase-plain colored' },
+        { name: 'REST API Integration', icon: 'fa-solid fa-diagram-project' }
+    ],
+    'platform-tools': [
+        { name: 'Git', icon: 'devicon-git-plain colored' },
+        { name: 'GitHub', icon: 'devicon-github-original colored' },
+        { name: 'Visual Studio Code', icon: 'devicon-vscode-plain colored' },
+        { name: 'Android Studio', icon: 'devicon-androidstudio-plain colored' },
+        { name: 'Figma', icon: 'devicon-figma-plain colored' },
+        { name: 'Adobe Photoshop', icon: 'devicon-photoshop-plain colored' },
+        { name: 'Vercel', icon: 'devicon-vercel-original' },
+        { name: 'XAMPP', icon: 'fa-solid fa-server' }
+    ]
+};
+
+Object.entries(technologyCategories).forEach(([containerId, technologies]) => {
+    const container = document.getElementById(containerId);
+    if (!container) {
+        return;
+    }
+
+    technologies.forEach((technology, index) => {
+        const badge = document.createElement('span');
+        badge.className = 'technology-badge';
+        badge.style.setProperty('--badge-index', index);
+        badge.innerHTML = `<i class="${technology.icon}" aria-hidden="true"></i><span>${technology.name}</span>`;
+        container.appendChild(badge);
+    });
+});
+
+const scrollRevealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            scrollRevealObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.hero-text > *, .hero-card-wrapper, .about-image, .about-text > *, .timeline-content, .contact-card, .contact-form').forEach((element) => {
+    element.classList.add('scroll-reveal');
+    scrollRevealObserver.observe(element);
+});
+
 const projectData = {
     'hecaton': {
         title: "Hecaton Hustle Harmony",
@@ -183,7 +246,7 @@ const projectData = {
         liveLink: "https://gd.games/instant-builds/19fcfcbc-2d3b-4efb-906b-d1accbe5b4df?fbclid=IwZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPNDM3NjI2MzE2OTczNzg4AAEeXMF2zNixJ1lYqxxJwyWXbbCq9u8HDG-yEUqkO_yHz_5PzHvPpeBPfllFYCY_aem_3O6G7ny9DkJFxkzu24YSdg",
     },
     'goodby': {
-        title: "GoodBy",
+        title: "GoodBy – Expiration Date & Inventory Tracker",
         buttonText: "Download App",
         images: [
             "html/goodby_preview.png",
@@ -193,7 +256,7 @@ const projectData = {
         ],
         desc: "Android-based inventory tracker that uses a barcode scanner to digitize and monitor product expiration dates. All data is synced to a MySQL database to reduce food waste through real-time notifications.",
         tech: ["Android Studio", "Java", "MySQL", "Google ML Kit", "OpenFoodFacts API"],
-        liveLink: "#",
+        liveLink: "https://goodbyweb.vercel.app",
     },
     'suklian': {
         title: "Suklian",
